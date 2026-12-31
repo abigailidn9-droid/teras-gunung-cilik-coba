@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Teras Gunung Cilik</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Pesan kamar langsung di Teras Gunung Cilik.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="logo.png"><link rel="stylesheet" href="gaya.css"></head>
+<body>
+<p class="coba">Versi coba. Foto, fasilitas, dan harga hanya contoh. Pembayaran hanya simulasi, jangan transfer uang.</p>
+
+<header class="atas" id="atas"><nav class="isi"><a class="merek" href="#beranda"><img src="logo.png" alt="" width="40" height="40"><b>Teras Gunung Cilik</b></a><a class="lebar" href="#kamar">Kamar</a><a class="lebar" href="#layanan">Camping dan jeep</a><a class="lebar" href="#kontak">Lokasi</a><a class="cek" href="#pesanan">Cek pesanan</a></nav></header>
+
+<main id="v-beranda">
+  <div class="isi"><div class="galeri" id="galeri"></div>
+    <div class="nama"><div><h1>Teras Gunung Cilik</h1><p id="alamat"></p></div><div class="mulai"><small>Kamar mulai dari</small><b class="harga" id="mulai"></b><small>per malam, belum termasuk pajak</small></div></div>
+    <ul class="info"><li><i data-ik="clock"></i><span><small>Check-in</small><b id="i-masuk"></b></span></li><li><i data-ik="clock"></i><span><small>Check-out</small><b id="i-keluar"></b></span></li><li><i data-ik="coffee"></i><span><small>Sarapan</small><b>Sudah termasuk</b></span></li><li><i data-ik="calendar"></i><span><small>Ganti tanggal</small><b>Bisa selama kamar kosong</b></span></li></ul></div>
+  <section class="isi" id="kamar"><h2>Pilih kamar</h2>
+    <div class="cari"><button type="button" id="b-masuk"><i data-ik="calendar"></i><span><small>Check-in</small><b id="t-masuk"></b></span></button><button type="button" id="b-keluar"><i data-ik="calendar"></i><span><small>Check-out</small><b id="t-keluar"></b></span></button>
+      <div class="tamu"><i data-ik="users"></i><span><small>Tamu</small><b id="t-tamu"></b></span><button type="button" id="kurang" aria-label="Kurangi tamu">&minus;</button><button type="button" id="lebih" aria-label="Tambah tamu">+</button></div></div>
+    <div class="kepala"><h3 id="judul-kamar" aria-live="polite"></h3><small id="ket-kamar"></small></div><p class="saran" id="saran" hidden></p><div id="daftar"></div><div id="penuh"></div></section>
+  <section class="pita" id="layanan"><div class="isi dua"><div><h2>Camping, campervan, dan jeep</h2><p>Belum bisa dipesan dari sini. Tulis di catatan saat memesan kamar, atau tanyakan lewat WhatsApp.</p></div><ul id="layanan-isi"></ul></div></section>
+  <section class="isi dua" id="kontak"><div><h2>Lokasi dan kontak</h2><dl id="kontak-isi"></dl></div><div><h2>Cara memesan</h2><ol><li>Pilih tanggal dan kamar, lalu isi nama dan nomor WhatsApp.</li><li>Bayar DP atau lunas lewat QRIS atau virtual account dalam <span id="menit"></span> menit.</li><li>Setelah pembayaran masuk, booking langsung terkonfirmasi.</li></ol></div></section>
+</main>
+
+<main id="v-pesan" class="isi" hidden><a href="#kamar" class="balik">Kembali pilih kamar</a><div class="dua pesan">
+  <form id="form" class="kotak dalam" novalidate><h2>Data pemesan</h2>
+    <label for="nama">Nama lengkap</label><input id="nama" autocomplete="name" maxlength="80"><p class="salah" id="s-nama"></p>
+    <label for="wa">Nomor WhatsApp</label><input id="wa" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="Contoh: 0812 3456 7890"><p class="salah" id="s-wa"></p>
+    <label for="email">Email, untuk bukti pembayaran</label><input id="email" type="email" autocomplete="email" maxlength="120"><p class="salah" id="s-email"></p>
+    <div class="bed"><span><b>Extra bed</b><small id="ket-bed"></small></span><button type="button" id="bed-kurang" aria-label="Kurangi extra bed">&minus;</button><b id="t-bed" aria-live="polite"></b><button type="button" id="bed-lebih" aria-label="Tambah extra bed">+</button></div><p class="salah" id="s-bed"></p>
+    <label for="jam">Perkiraan jam tiba</label><select id="jam"></select>
+    <label for="catatan">Catatan, boleh kosong</label><textarea id="catatan" rows="3" maxlength="500"></textarea>
+    <p class="salah" id="s-form" role="alert"></p><button class="btn" id="kirim">Lanjut ke pembayaran</button></form>
+  <aside id="ringkas"></aside></div></main>
+
+<main id="v-bayar" class="isi" hidden><a href="#pesan" class="balik" id="b-balik">Kembali ke data pemesan</a><h2>Pembayaran</h2><div class="kasir">
+  <div class="kotak dalam a-kamar" id="b-kamar"></div>
+  <div class="a-pilih"><div class="kotak dalam"><h3>Mau bayar berapa?</h3><div class="berapa" id="b-berapa" role="radiogroup" aria-label="Mau bayar berapa"></div></div><div class="kotak dalam"><h3>Metode pembayaran</h3><div id="b-cara" role="radiogroup" aria-label="Metode pembayaran"></div></div><details class="kotak"><summary>Aturan ganti tanggal dan pembatalan</summary><div id="b-aturan"></div></details></div>
+  <div class="kotak dalam a-rinci"><h3>Rincian harga</h3><div id="b-rincian"></div></div>
+  <div class="a-kirim"><p class="salah" id="s-bayar" role="alert"></p><button type="button" class="btn penuh" id="bayar"></button><small id="b-ket"></small></div></div></main>
+
+<main id="v-ubah" class="isi" hidden><div class="sempit" id="ubah-isi"></div></main>
+<main id="v-batal" class="isi" hidden><div class="sempit" id="batal-isi"></div></main>
+<main id="v-pesanan" class="isi" hidden><form id="cek" class="kotak dalam" novalidate><h2>Cek pesanan</h2><p>Masukkan kode pesanan dan nomor WhatsApp yang dipakai saat memesan.</p><label for="c-kode">Kode pesanan</label><input id="c-kode" autocomplete="off" autocapitalize="characters" maxlength="12" placeholder="Contoh: TGC-A2B3C4"><label for="c-wa">Nomor WhatsApp</label><input id="c-wa" type="tel" inputmode="tel" maxlength="20"><p class="salah" id="s-cek" role="alert"></p><button class="btn">Lihat pesanan</button></form><div id="hasil"></div></main>
+
+<div class="bar" id="bar" hidden><div class="isi"><div><b id="bar-kamar"></b><small id="bar-ket"></small></div><b class="harga" id="bar-harga"></b><button type="button" class="btn" id="lanjut">Lanjut pesan</button></div></div>
+<footer><div class="isi"><span>Teras Gunung Cilik</span><a href="https://www.instagram.com/terasgunungcilik.id">Instagram @terasgunungcilik.id</a></div></footer>
+
+<dialog id="kalender" aria-label="Pilih tanggal"><div class="kal-atas"><button type="button" id="bln-mundur" aria-label="Bulan sebelumnya">&lsaquo;</button><b id="kal-ket"></b><button type="button" id="bln-maju" aria-label="Bulan berikutnya">&rsaquo;</button></div><div id="bulan"></div><div class="kal-bawah"><small>Tanggal bergaris: semua kamar penuh</small><button type="button" class="btn alt" id="kal-tutup">Tutup</button></div></dialog>
+<dialog id="lihat"><div id="lihat-isi"></div><div class="lihat-bawah"><button type="button" class="btn alt" id="lihat-tutup">Tutup</button><button type="button" class="btn" id="lihat-pilih">Pilih kamar ini</button></div></dialog>
+<dialog id="chat"><h2>Pesan WhatsApp</h2><p>Nomor WhatsApp penginapan belum diisi, jadi versi coba ini hanya menampilkan pesannya.</p><textarea id="chat-isi" rows="8" readonly></textarea><button type="button" class="btn alt" id="chat-tutup">Tutup</button></dialog>
+
+<script src="hitung.js"></script><script src="data.js"></script><script src="ikon.js"></script><script src="app.js"></script>
+</body></html>
